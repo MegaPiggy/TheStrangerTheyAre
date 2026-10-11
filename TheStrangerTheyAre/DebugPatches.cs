@@ -438,6 +438,15 @@ public static class DebugPatches
     [HarmonyPatch(typeof(SingleLightSensor), "OnSectorOccupantsUpdated")]
     public static void SingleLightSensor_OnSectorOccupantsUpdated_Patch(SingleLightSensor __instance)
     {
+        if (__instance == null)
+        {
+            TheStrangerTheyAre.WriteLine(
+                "SingleLightSensor is null",
+                MessageType.Error
+            );
+            return;
+        }
+
         // Light detector existence
         if (__instance._lightDetector == null)
         {
